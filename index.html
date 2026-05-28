@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorthTheDrive — Is It Actually Worth It?</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #181818;
+    --border: #222222;
+    --border2: #2a2a2a;
+    --text: #f0ede8;
+    --muted: #666;
+    --muted2: #444;
+    --green: #00e87a;
+    --green-dim: rgba(0,232,122,0.08);
+    --red: #ff3d3d;
+    --red-dim: rgba(255,61,61,0.08);
+    --grey: #888;
+    --grey-dim: rgba(136,136,136,0.08);
+    --amber: #f5a623;
+    --accent: #e8e0d0;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo span {
+    color: var(--green);
+  }
+
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--green);
+    text-transform: uppercase;
+  }
+
+  .live-dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 32px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 8vw, 100px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .hero-title .highlight {
+    color: var(--green);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 420px;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero-stat-val {
+    font-family: var(--font-display);
+    font-size: 36px;
+    color: var(--text);
+  }
+
+  .hero-stat-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  /* ── CALCULATOR PANEL ── */
+  .calc-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .calc-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), transparent);
+  }
+
+  .calc-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .calc-title::before {
+    content: '//';
+    color: var(--green);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-field.full { grid-column: 1 / -1; }
+
+  label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+  }
+
+  input, select {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    padding: 10px 12px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--green);
+  }
+
+  input::placeholder { color: var(--muted2); }
+
+  select option { background: var(--surface2); }
+
+  .calc-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--green);
+    color: #000;
+    border: none;
+    border-radius: 3px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .calc-btn:hover {
+    background: #00ff88;
+    transform: translateY(-1px);
+  }
+
+  .calc-btn:active { transform: translateY(0); }
+
+  /* ── SECTION ── */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 32px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 48px;
+    letter-spacing: 2px;
+  }
+
+  .section-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── RESULTS ── */
+  .results-hidden { display: none; }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .station-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+
+  .station-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .station-card.green {
+    border-color: rgba(0,232,122,0.3);
+    background: linear-gradient(135deg, var(--surface), rgba(0,232,122,0.04));
+  }
+
+  .station-card.green:hover { border-color: var(--green); }
+
+  .station-card.red {
+    border-color: rgba(255,61,61,0.2);
+    background: linear-gradient(135deg, var(--surface), rgba(255,61,61,0.04));
+  }
+
+  .station-card.grey {
+    border-color: var(--border2);
+    opacity: 0.7;
+  }
+
+  .rank-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: var(--border2);
+    line-height: 1;
+  }
+
+  .station-card.green .rank-badge { color: rgba(0,232,122,0.15); }
+
+  .verdict-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .verdict-pill.green { background: var(--green-dim); color: var(--green); }
+  .verdict-pill.red { background: var(--red-dim); color: var(--red); }
+  .verdict-pill.grey { background: var(--grey-dim); color: var(--grey); }
+
+  .station-name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .station-distance {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .station-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .metric-label { color: var(--muted); }
+
+  .metric-val { color: var(--text); }
+
+  .metric-val.green { color: var(--green); }
+  .metric-val.red { color: var(--red); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 10px 0;
+  }
+
+  .net-savings {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+  }
+
+  .net-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  .net-val {
+    font-family: var(--font-display);
+    font-size: 32px;
+    letter-spacing: 1px;
+  }
+
+  .net-val.green { color: var(--green); }
+  .net-val.red { color: var(--red); }
+  .net-val.grey { color: var(--grey); }
+
+  .navigate-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+  }
+
+  .station-card.green .navigate-btn {
+    border-color: rgba(0,232,122,0.3);
+    color: var(--green);
+  }
+
+  .navigate-btn:hover {
+    background: var(--green);
+    border-color: var(--green);
+    color: #000;
+  }
+
+  /* ── FORMULA EXPLAINER ── */
+  .formula-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    margin-top: 40px;
+    font-family: var(--font-mono);
+  }
+
+  .formula-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .formula-eq {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  .formula-eq .var { color: var(--green); }
+  .formula-eq .op { color: var(--muted); }
+  .formula-eq .comment { color: var(--muted2); }
+
+  /* ── FEATURES SECTION ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .feature-cell {
+    background: var(--surface);
+    padding: 32px;
+    transition: background 0.2s;
+  }
+
+  .feature-cell:hover { background: var(--surface2); }
+
+  .feature-icon {
+    font-size: 24px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .feature-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .feature-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .feature-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .tag-p0 { background: rgba(0,232,122,0.1); color: var(--green); }
+  .tag-p1 { background: rgba(245,166,35,0.1); color: var(--amber); }
+  .tag-p2 { background: rgba(136,136,136,0.1); color: var(--grey); }
+
+  /* ── MAP MOCK ── */
+  .map-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    height: 360px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 40px;
+  }
+
+  .map-bg {
+    width: 100%;
+    height: 100%;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px),
+      linear-gradient(135deg, #0d0d0d 0%, #111 50%, #0d0d0d 100%);
+    position: relative;
+  }
+
+  .map-road-h {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 12px;
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-50%);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .map-road-v {
+    position: absolute;
+    left: 40%; top: 0; bottom: 0;
+    width: 10px;
+    background: rgba(255,255,255,0.05);
+    border-left: 1px solid rgba(255,255,255,0.04);
+    border-right: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .map-road-diag {
+    position: absolute;
+    top: 20%; left: -10%;
+    width: 140%; height: 8px;
+    background: rgba(255,255,255,0.04);
+    transform: rotate(-15deg);
+  }
+
+  .map-pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .map-pin:hover { transform: translate(-50%, -110%); }
+
+  .map-pin-head {
+    width: 36px; height: 36px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #000;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  }
+
+  .map-pin-head.green { background: var(--green); }
+  .map-pin-head.red { background: var(--red); }
+  .map-pin-head.grey { background: var(--grey); }
+
+  .map-pin-icon {
+    transform: rotate(45deg);
+    font-family: var(--font-display);
+    font-size: 14px;
+  }
+
+  .map-pin-label {
+    margin-top: 6px;
+    background: rgba(10,10,10,0.9);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 3px 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .map-pin-label.green { color: var(--green); }
+  .map-pin-label.red { color: var(--red); }
+  .map-pin-label.grey { color: var(--grey); }
+
+  .map-user-pin {
+    position: absolute;
+    left: 40%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px; height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    border: 3px solid #000;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.2), 0 0 20px rgba(255,255,255,0.3);
+    z-index: 10;
+  }
+
+  .map-overlay-label {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: rgba(10,10,10,0.9);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .map-legend {
+    position: absolute;
+    bottom: 16px; right: 16px;
+    background: rgba(10,10,10,0.9);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  /* ── TIME VALUE SLIDER ── */
+  .time-value-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    margin-top: 24px;
+  }
+
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .slider-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .slider-val {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--amber);
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--border2);
+    outline: none;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    background: var(--amber);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  /* ── METRICS TICKER ── */
+  .metrics-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 32px;
+    display: flex;
+    gap: 48px;
+    overflow: hidden;
+    margin-bottom: 60px;
+  }
+
+  .metric-ticker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .mt-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+
+  .mt-val {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--text);
+  }
+
+  .mt-unit {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    align-self: flex-end;
+    padding-bottom: 2px;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    border-top: 1px solid var(--border);
+    padding: 80px 32px;
+    text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(0,232,122,0.03));
+  }
+
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 6vw, 80px);
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+
+  .cta-sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 40px;
+    background: var(--green);
+    color: #000;
+    border: none;
+    border-radius: 3px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .cta-btn:hover {
+    background: #00ff88;
+    transform: translateY(-2px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .fade-up-1 { animation-delay: 0.1s; opacity: 0; }
+  .fade-up-2 { animation-delay: 0.2s; opacity: 0; }
+  .fade-up-3 { animation-delay: 0.3s; opacity: 0; }
+
+  /* ── SCAN LINE EFFECT ── */
+  .calc-panel::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0,232,122,0.4), transparent);
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes scan {
+    0% { top: -2px; }
+    100% { top: 102%; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; }
+    .results-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--surface);
+    border: 1px solid var(--green);
+    border-radius: 3px;
+    padding: 14px 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--green);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 999;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* number input arrows off */
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  input[type=number] { -moz-appearance: textfield; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    WORTH<span>THE</span>DRIVE
+  </div>
+  <div class="header-right">
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      Prices Live
+    </div>
+    <div>Durham, NC</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="fade-up fade-up-1">
+    <div class="hero-label">// Fuel Cost Intelligence</div>
+    <h1 class="hero-title">
+      IS IT
+      <span class="highlight">WORTH</span>
+      THE DRIVE?
+    </h1>
+    <p class="hero-sub">Stop guessing. We calculate the exact net savings — or loss — of every detour, accounting for your car, current traffic, and road type.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-val">$847</span>
+        <span class="hero-stat-label">Avg. annual savings</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">94%</span>
+        <span class="hero-stat-label">Price accuracy</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-val">&lt;2s</span>
+        <span class="hero-stat-label">Calculation speed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALC FORM -->
+  <div class="calc-panel fade-up fade-up-2">
+    <div class="calc-title">Net Savings Calculator</div>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label>Vehicle MPG (City)</label>
+        <input type="number" id="mpg-city" placeholder="24" value="24">
+      </div>
+      <div class="form-field">
+        <label>Vehicle MPG (Hwy)</label>
+        <input type="number" id="mpg-hwy" placeholder="32" value="32">
+      </div>
+      <div class="form-field">
+        <label>Tank Size (gal)</label>
+        <input type="number" id="tank-size" placeholder="14" value="14">
+      </div>
+      <div class="form-field">
+        <label>Current Fuel Level</label>
+        <select id="fuel-level">
+          <option value="0.125">⅛ — Nearly Empty</option>
+          <option value="0.25">¼ Tank</option>
+          <option value="0.375">⅜ Tank</option>
+          <option value="0.5" selected>½ Tank</option>
+          <option value="0.625">⅝ Tank</option>
+          <option value="0.75">¾ Tank</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Current Station Price ($/gal)</label>
+        <input type="number" id="price-current" placeholder="3.89" value="3.89" step="0.01">
+      </div>
+      <div class="form-field">
+        <label>Road Type to Station</label>
+        <select id="road-type">
+          <option value="highway">Highway</option>
+          <option value="mixed" selected>Mixed</option>
+          <option value="city">City / Stop-Go</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="runCalculation()">CALCULATE SAVINGS →</button>
+  </div>
+</section>
+
+<!-- METRICS BAR -->
+<div class="metrics-bar">
+  <div class="metric-ticker">
+    <span class="mt-label">Regular Unleaded</span>
+    <span class="mt-val">$3.54</span>
+    <span class="mt-unit">/ gal avg</span>
+  </div>
+  <div class="metric-ticker">
+    <span class="mt-label">Midgrade</span>
+    <span class="mt-val">$3.89</span>
+    <span class="mt-unit">/ gal avg</span>
+  </div>
+  <div class="metric-ticker">
+    <span class="mt-label">Premium</span>
+    <span class="mt-val">$4.24</span>
+    <span class="mt-unit">/ gal avg</span>
+  </div>
+  <div class="metric-ticker">
+    <span class="mt-label">Diesel</span>
+    <span class="mt-val">$3.71</span>
+    <span class="mt-unit">/ gal avg</span>
+  </div>
+  <div class="metric-ticker">
+    <span class="mt-label">Price Change 7d</span>
+    <span class="mt-val" style="color:var(--green)">▼ 4.2¢</span>
+  </div>
+</div>
+
+<!-- RESULTS SECTION -->
+<div id="results" class="section results-hidden">
+  <div class="section-header">
+    <h2 class="section-title">TOP 3 STATIONS</h2>
+    <span class="section-meta" id="results-meta">Ranked by net savings</span>
+  </div>
+
+  <div class="results-grid" id="results-grid">
+    <!-- Injected by JS -->
+  </div>
+
+  <!-- MAP -->
+  <div class="map-section">
+    <div class="map-bg">
+      <div class="map-road-diag"></div>
+      <div class="map-road-h"></div>
+      <div class="map-road-v"></div>
+
+      <!-- User location -->
+      <div class="map-user-pin" title="Your location"></div>
+
+      <!-- Pins injected by JS -->
+      <div id="map-pins"></div>
+
+      <div class="map-overlay-label">📍 Durham, NC — Live Prices</div>
+
+      <div class="map-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Net positive</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--grey)"></div>Break-even</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Net loss</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIME VALUE -->
+  <div class="time-value-section">
+    <div class="slider-label">
+      <div>
+        <div class="slider-title">// Value of Time Multiplier (P1)</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;font-weight:300">Adjust how much your time is worth per hour</div>
+      </div>
+      <div class="slider-val" id="time-val-display">$15/hr</div>
+    </div>
+    <input type="range" min="0" max="100" value="15" id="time-slider" oninput="updateTimeValue(this.value)">
+    <div style="display:flex;justify-content:space-between;margin-top:8px;font-family:var(--font-mono);font-size:10px;color:var(--muted2)">
+      <span>$0/hr</span><span>$50/hr</span><span>$100/hr</span>
+    </div>
+    <div id="time-verdict" style="margin-top:16px;font-family:var(--font-mono);font-size:12px;color:var(--muted);line-height:1.6;"></div>
+  </div>
+
+  <!-- FORMULA -->
+  <div class="formula-box">
+    <div class="formula-title">// Net Savings Formula</div>
+    <div class="formula-eq">
+      <span class="var">Net_Savings</span>
+      <span class="op"> = </span>
+      <span class="comment">( </span><span class="var">price_current</span><span class="op"> − </span><span class="var">price_target</span><span class="comment"> )</span>
+      <span class="op"> × </span>
+      <span class="var">gallons_to_buy</span>
+      <span class="op"> − </span>
+      <span class="var">fuel_cost_of_detour</span>
+      <br><br>
+      <span class="comment">// where fuel_cost_of_detour = ( detour_miles / adjusted_mpg ) × price_target</span>
+      <br>
+      <span class="comment">// adjusted_mpg accounts for road type: highway × 1.0 | mixed × 0.88 | city × 0.72</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES SECTION -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">FEATURES</h2>
+    <span class="section-meta">Core product spec</span>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-cell">
+      <span class="feature-icon">⚙️</span>
+      <div class="feature-name">Vehicle Profile</div>
+      <p class="feature-desc">Input your make, model, and year to pull EPA fuel economy data automatically. Fine-tune with your actual tank size and current fuel level.</p>
+      <span class="feature-tag tag-p0">P0 — Core</span>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">🧮</span>
+      <div class="feature-name">True-Cost Engine</div>
+      <p class="feature-desc">Our algorithm weighs pump savings against the actual fuel cost of your detour, adjusting for city stop-and-go vs. efficient highway miles.</p>
+      <span class="feature-tag tag-p0">P0 — Core</span>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">🗺️</span>
+      <div class="feature-name">Economic Map</div>
+      <p class="feature-desc">Color-coded station markers — green, grey, red — give you an instant visual answer. No math required on your end.</p>
+      <span class="feature-tag tag-p0">P0 — Core</span>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">⏱️</span>
+      <div class="feature-name">Time Multiplier</div>
+      <p class="feature-desc">Assign a dollar value to your time. A 10-minute detour that saves $2 but costs $2.50 in time-value gets flagged as a net loss.</p>
+      <span class="feature-tag tag-p1">P1 — Should Have</span>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">🧭</span>
+      <div class="feature-name">Nav Integration</div>
+      <p class="feature-desc">One tap opens Apple Maps, Google Maps, or Waze with your chosen station already loaded. Zero friction from decision to departure.</p>
+      <span class="feature-tag tag-p1">P1 — Should Have</span>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">⚡</span>
+      <div class="feature-name">Tank Optimization</div>
+      <p class="feature-desc">WorthTheDrive calculates the optimal fill amount to maximize savings based on remaining capacity and current price spreads.</p>
+      <span class="feature-tag tag-p1">P1 — Should Have</span>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">📈</span>
+      <div class="feature-name">Predictive Pricing</div>
+      <p class="feature-desc">Historical pattern analysis. "This station typically drops prices Tuesday mornings — consider waiting 18 hours."</p>
+      <span class="feature-tag tag-p2">P2 — Future</span>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">🔋</span>
+      <div class="feature-name">EV Charging Variant</div>
+      <p class="feature-desc">Sister algorithm for electric vehicles — weighing kWh cost, battery degradation, and charging station idle fees against detour distance.</p>
+      <span class="feature-tag tag-p2">P2 — Future</span>
+    </div>
+    <div class="feature-cell" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+      <div style="font-family:var(--font-display);font-size:48px;color:var(--border2);margin-bottom:12px;">+</div>
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted2);text-transform:uppercase;letter-spacing:1px;">More coming</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2 class="cta-title">STOP GUESSING.<br>START SAVING.</h2>
+  <p class="cta-sub">Mathematical certainty. Every fill-up. Every time.</p>
+  <a href="#" class="cta-btn" onclick="scrollToCalc(event)">
+    TRY THE CALCULATOR →
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 WorthTheDrive — Fuel Cost Intelligence</div>
+  <div>Built for budget-conscious drivers, rideshare pros & road-trippers</div>
+  <div>Prices updated every 15 min</div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── SIMULATED STATION DATA ──
+const STATIONS = [
+  {
+    name: "Shell Express",
+    brand: "Shell",
+    distance: 0.4,
+    detourMiles: 0.8,
+    price: 3.59,
+    position: { left: "58%", top: "32%" },
+    nav: "https://maps.apple.com/?q=Shell+Gas+Station"
+  },
+  {
+    name: "BP FastFuel",
+    brand: "BP",
+    distance: 1.2,
+    detourMiles: 2.4,
+    price: 3.49,
+    position: { left: "72%", top: "55%" },
+    nav: "https://maps.apple.com/?q=BP+Gas+Station"
+  },
+  {
+    name: "Costco Gas",
+    brand: "Costco",
+    distance: 3.1,
+    detourMiles: 6.2,
+    price: 3.29,
+    position: { left: "80%", top: "22%" },
+    nav: "https://maps.apple.com/?q=Costco+Gas+Station"
+  }
+];
+
+let lastResults = [];
+let timeValue = 15;
+
+function getMPGMultiplier(roadType) {
+  return { highway: 1.0, mixed: 0.88, city: 0.72 }[roadType] || 0.88;
+}
+
+function runCalculation() {
+  const mpgCity = parseFloat(document.getElementById('mpg-city').value) || 24;
+  const mpgHwy = parseFloat(document.getElementById('mpg-hwy').value) || 32;
+  const tankSize = parseFloat(document.getElementById('tank-size').value) || 14;
+  const fuelLevel = parseFloat(document.getElementById('fuel-level').value) || 0.5;
+  const priceCurrent = parseFloat(document.getElementById('price-current').value) || 3.89;
+  const roadType = document.getElementById('road-type').value;
+
+  const gallonsToBuy = tankSize * (1 - fuelLevel);
+  const mpgMultiplier = getMPGMultiplier(roadType);
+  const blendedMPG = (mpgCity * 0.55 + mpgHwy * 0.45) * mpgMultiplier;
+
+  lastResults = STATIONS.map(station => {
+    const fuelForDetour = station.detourMiles / blendedMPG;
+    const costOfDetour = fuelForDetour * station.price;
+    const pumpSavings = (priceCurrent - station.price) * gallonsToBuy;
+    const netSavings = pumpSavings - costOfDetour;
+
+    // Time cost
+    const speedMph = roadType === 'city' ? 20 : roadType === 'highway' ? 55 : 35;
+    const detourMinutes = (station.detourMiles / speedMph) * 60;
+    const timeCost = (detourMinutes / 60) * timeValue;
+    const netWithTime = netSavings - timeCost;
+
+    let verdict = 'grey';
+    if (netSavings > 0.25) verdict = 'green';
+    else if (netSavings < -0.10) verdict = 'red';
+
+    return {
+      ...station,
+      gallonsToBuy: gallonsToBuy.toFixed(2),
+      costOfDetour: costOfDetour.toFixed(2),
+      pumpSavings: pumpSavings.toFixed(2),
+      netSavings: netSavings,
+      netSavingsDisplay: netSavings.toFixed(2),
+      netWithTime: netWithTime,
+      detourMinutes: detourMinutes.toFixed(0),
+      timeCost: timeCost.toFixed(2),
+      verdict,
+      blendedMPG: blendedMPG.toFixed(1)
+    };
+  });
+
+  // Sort by net savings desc
+  lastResults.sort((a, b) => b.netSavings - a.netSavings);
+
+  renderResults(lastResults);
+  renderMapPins(lastResults);
+  renderTimeVerdict();
+
+  const el = document.getElementById('results');
+  el.classList.remove('results-hidden');
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast('✓ Analysis complete — 3 stations ranked');
+}
+
+function renderResults(results) {
+  const grid = document.getElementById('results-grid');
+  const verdictLabels = { green: '✓ Worth The Drive', red: '✗ Costs More', grey: '≈ Break-Even' };
+  const verdictIcons = { green: '▲', red: '▼', grey: '—' };
+
+  grid.innerHTML = results.map((s, i) => `
+    <div class="station-card ${s.verdict} fade-up" style="animation-delay:${i * 0.1 + 0.05}s; opacity:0">
+      <div class="rank-badge">${i + 1}</div>
+      <div class="verdict-pill ${s.verdict}">${verdictIcons[s.verdict]} ${verdictLabels[s.verdict]}</div>
+      <div class="station-name">${s.name.toUpperCase()}</div>
+      <div class="station-distance">${s.distance} mi away · ${s.detourMiles} mi detour · ~${s.detourMinutes} min</div>
+
+      <div class="station-metrics">
+        <div class="metric-row">
+          <span class="metric-label">Price / gallon</span>
+          <span class="metric-val">$${s.price.toFixed(2)}</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Gallons to buy</span>
+          <span class="metric-val">${s.gallonsToBuy} gal</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Pump savings</span>
+          <span class="metric-val ${parseFloat(s.pumpSavings) > 0 ? 'green' : 'red'}">$${s.pumpSavings}</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Cost of detour</span>
+          <span class="metric-val red">−$${s.costOfDetour}</span>
+        </div>
+        <hr class="divider">
+        <div class="net-savings">
+          <span class="net-label">Net Savings</span>
+          <span class="net-val ${s.verdict}">${s.netSavings >= 0 ? '+' : ''}$${s.netSavingsDisplay}</span>
+        </div>
+      </div>
+
+      <a href="${s.nav}" target="_blank" class="navigate-btn">Navigate →</a>
+    </div>
+  `).join('');
+
+  document.getElementById('results-meta').textContent =
+    `Ranked by net savings · ${results[0]?.name || ''} is your best option`;
+}
+
+function renderMapPins(results) {
+  const container = document.getElementById('map-pins');
+  container.innerHTML = results.map((s, i) => `
+    <div class="map-pin" style="left:${s.position.left};top:${s.position.top}">
+      <div class="map-pin-head ${s.verdict}">
+        <span class="map-pin-icon">${i + 1}</span>
+      </div>
+      <div class="map-pin-label ${s.verdict}">${s.verdict === 'green' ? '+' : s.verdict === 'red' ? '' : '≈'}$${Math.abs(parseFloat(s.netSavingsDisplay)).toFixed(2)}</div>
+    </div>
+  `).join('');
+}
+
+function updateTimeValue(val) {
+  timeValue = parseInt(val);
+  document.getElementById('time-val-display').textContent = `$${timeValue}/hr`;
+  if (lastResults.length > 0) renderTimeVerdict();
+}
+
+function renderTimeVerdict() {
+  if (lastResults.length === 0) return;
+  const el = document.getElementById('time-verdict');
+  const lines = lastResults.map(s => {
+    const timeCost = (parseFloat(s.detourMinutes) / 60) * timeValue;
+    const adj = parseFloat(s.netSavingsDisplay) - timeCost;
+    const verdict = adj > 0 ? `<span style="color:var(--green)">+$${adj.toFixed(2)} net positive</span>` :
+                    adj < 0 ? `<span style="color:var(--red)">$${adj.toFixed(2)} net loss</span>` :
+                    `<span style="color:var(--grey)">break-even</span>`;
+    return `${s.name}: time cost $${timeCost.toFixed(2)} → ${verdict}`;
+  });
+  el.innerHTML = `<span style="color:var(--muted2)">// with $${timeValue}/hr time value —</span><br>` + lines.join('<br>');
+}
+
+function scrollToCalc(e) {
+  e.preventDefault();
+  document.querySelector('.calc-panel').scrollIntoView({ behavior: 'smooth' });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Slider live update
+document.getElementById('time-slider').addEventListener('input', function() {
+  updateTimeValue(this.value);
+});
+</script>
+</body>
+</html>
